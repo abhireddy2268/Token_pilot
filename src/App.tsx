@@ -333,7 +333,7 @@ function App() {
           Token<span className="text-emerald-400">Pilot</span>
         </a>
 
-        <div className="hidden items-center gap-8 text-sm text-gray-400 md:flex">
+        <div className="hidden items-center gap-8 text-sm text-gray-300 md:flex">
           <a href="#features" className="hover:text-white">Features</a>
           <a href="#how-it-works" className="hover:text-white">How it works</a>
           <a href="#analyze" className="hover:text-white">Calculator</a>
@@ -347,9 +347,11 @@ function App() {
         </a>
 
         <button
+          type="button"
           className="md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           <Menu />
         </button>
@@ -374,7 +376,7 @@ function App() {
             Stop overpaying<br />for <span className="text-emerald-400">AI APIs.</span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-gray-400">
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-gray-300">
             Discover cheaper AI models, optimize your API usage,
             and reduce your LLM costs without compromising quality.
           </p>
@@ -388,7 +390,7 @@ function App() {
             </a>
           </div>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-5 text-sm text-gray-500">
+          <div className="mt-7 flex flex-wrap justify-center gap-5 text-sm text-gray-300">
             <span><Check className="mr-1 inline text-emerald-400" size={16} /> Free to use</span>
             <span><Check className="mr-1 inline text-emerald-400" size={16} /> No login required</span>
             <span><Check className="mr-1 inline text-emerald-400" size={16} /> Transparent estimates</span>
@@ -400,7 +402,7 @@ function App() {
         <div className="mb-12 text-center">
           <p className="font-semibold text-emerald-400">WHY TOKENPILOT?</p>
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">Make every AI token count.</h2>
-          <p className="mt-4 text-gray-400">Find opportunities to optimize your AI infrastructure.</p>
+          <p className="mt-4 text-gray-300">Find opportunities to optimize your AI infrastructure.</p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
@@ -412,7 +414,7 @@ function App() {
             <div key={feature.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-7">
               <div className="mb-5 inline-flex rounded-xl bg-emerald-400/10 p-3 text-emerald-400">{feature.icon}</div>
               <h3 className="text-xl font-bold">{feature.title}</h3>
-              <p className="mt-3 leading-7 text-gray-400">{feature.desc}</p>
+              <p className="mt-3 leading-7 text-gray-300">{feature.desc}</p>
             </div>
           ))}
         </div>
@@ -431,7 +433,7 @@ function App() {
               <div key={number} className="text-left">
                 <div className="text-4xl font-bold text-emerald-400">{number}</div>
                 <h3 className="mt-4 text-lg font-bold">{title}</h3>
-                <p className="mt-2 leading-7 text-gray-400">{description}</p>
+                <p className="mt-2 leading-7 text-gray-300">{description}</p>
               </div>
             ))}
           </div>
@@ -445,7 +447,7 @@ function App() {
               <Calculator size={32} />
             </div>
             <h2 className="mt-6 text-3xl font-bold">AI Cost Calculator</h2>
-            <p className="mt-3 text-gray-400">Add your models, monthly usage and published API prices.</p>
+            <p className="mt-3 text-gray-300">Add your models, monthly usage and published API prices.</p>
           </div>
 
           <form className="mt-10 space-y-8" onSubmit={handleSubmit}>
@@ -462,30 +464,30 @@ function App() {
 
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">AI Provider</label>
-                    <select value={workload.provider} onChange={(e) => updateWorkload(workload.id, 'provider', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-4 text-white">
+                    <label htmlFor={`provider-${workload.id}`} className="mb-2 block text-sm text-gray-300">AI Provider</label>
+                    <select id={`provider-${workload.id}`} value={workload.provider} onChange={(e) => updateWorkload(workload.id, 'provider', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-4 text-white">
                       {providers.map((provider) => <option key={provider}>{provider}</option>)}
                     </select>
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">Model name</label>
-                    <input required value={workload.model} onChange={(e) => updateWorkload(workload.id, 'model', e.target.value)} placeholder="Example: GPT-4.1" className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white outline-none focus:border-emerald-400" />
+                    <label htmlFor={`model-${workload.id}`} className="mb-2 block text-sm text-gray-300">Model name</label>
+                    <input id={`model-${workload.id}`} required value={workload.model} onChange={(e) => updateWorkload(workload.id, 'model', e.target.value)} placeholder="Example: GPT-4.1" className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white outline-none focus:border-emerald-400" />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">Requests per month</label>
-                    <input required type="number" min="1" value={workload.requests} onChange={(e) => updateWorkload(workload.id, 'requests', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                    <label htmlFor={`requests-${workload.id}`} className="mb-2 block text-sm text-gray-300">Requests per month</label>
+                    <input id={`requests-${workload.id}`} required type="number" min="1" value={workload.requests} onChange={(e) => updateWorkload(workload.id, 'requests', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">Input tokens per request</label>
-                    <input required type="number" min="0" value={workload.inputTokens} onChange={(e) => updateWorkload(workload.id, 'inputTokens', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                    <label htmlFor={`input-tokens-${workload.id}`} className="mb-2 block text-sm text-gray-300">Input tokens per request</label>
+                    <input id={`input-tokens-${workload.id}`} required type="number" min="0" value={workload.inputTokens} onChange={(e) => updateWorkload(workload.id, 'inputTokens', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">Output tokens per request</label>
-                    <input required type="number" min="0" value={workload.outputTokens} onChange={(e) => updateWorkload(workload.id, 'outputTokens', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                    <label htmlFor={`output-tokens-${workload.id}`} className="mb-2 block text-sm text-gray-300">Output tokens per request</label>
+                    <input id={`output-tokens-${workload.id}`} required type="number" min="0" value={workload.outputTokens} onChange={(e) => updateWorkload(workload.id, 'outputTokens', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
                   </div>
                 </div>
 
@@ -493,8 +495,8 @@ function App() {
                   <h4 className="mb-4 font-semibold text-emerald-400">Workload requirements</h4>
                   <div className="grid gap-5 md:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Task Type</label>
-                      <select value={workload.taskType} onChange={(e) => updateWorkload(workload.id, 'taskType', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-4 text-white">
+                      <label htmlFor={`task-type-${workload.id}`} className="mb-2 block text-sm text-gray-300">Task Type</label>
+                      <select id={`task-type-${workload.id}`} value={workload.taskType} onChange={(e) => updateWorkload(workload.id, 'taskType', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-4 text-white">
                         <option>General chat</option>
                         <option>Code generation</option>
                         <option>Summarization</option>
@@ -507,8 +509,8 @@ function App() {
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Quality Requirement</label>
-                      <select value={workload.qualityRequirement} onChange={(e) => updateWorkload(workload.id, 'qualityRequirement', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-4 text-white">
+                      <label htmlFor={`quality-${workload.id}`} className="mb-2 block text-sm text-gray-300">Quality Requirement</label>
+                      <select id={`quality-${workload.id}`} value={workload.qualityRequirement} onChange={(e) => updateWorkload(workload.id, 'qualityRequirement', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-4 text-white">
                         <option>Low</option>
                         <option>Medium</option>
                         <option>High</option>
@@ -517,35 +519,35 @@ function App() {
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Repeated-Prefix Share (%)</label>
-                      <input required type="number" min="0" max="100" value={workload.repeatedPrefixShare} onChange={(e) => updateWorkload(workload.id, 'repeatedPrefixShare', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
-                      <p className="mt-2 text-xs text-gray-500">Percentage of input tokens repeated across requests.</p>
+                      <label htmlFor={`repeated-prefix-${workload.id}`} className="mb-2 block text-sm text-gray-300">Repeated-Prefix Share (%)</label>
+                      <input id={`repeated-prefix-${workload.id}`} required type="number" min="0" max="100" value={workload.repeatedPrefixShare} onChange={(e) => updateWorkload(workload.id, 'repeatedPrefixShare', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                      <p className="mt-2 text-xs text-gray-300">Percentage of input tokens repeated across requests.</p>
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Batch-Eligible Share (%)</label>
-                      <input required type="number" min="0" max="100" value={workload.batchEligibleShare} onChange={(e) => updateWorkload(workload.id, 'batchEligibleShare', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
-                      <p className="mt-2 text-xs text-gray-500">Percentage of requests that can be processed in batches.</p>
+                      <label htmlFor={`batch-eligible-${workload.id}`} className="mb-2 block text-sm text-gray-300">Batch-Eligible Share (%)</label>
+                      <input id={`batch-eligible-${workload.id}`} required type="number" min="0" max="100" value={workload.batchEligibleShare} onChange={(e) => updateWorkload(workload.id, 'batchEligibleShare', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                      <p className="mt-2 text-xs text-gray-300">Percentage of requests that can be processed in batches.</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-7 border-t border-white/10 pt-6">
                   <h4 className="mb-4 font-semibold text-emerald-400">Optimization assumptions</h4>
-                  <p className="mb-4 text-xs leading-6 text-gray-500">
+                  <p className="mb-4 text-xs leading-6 text-gray-300">
                     Enter the verified discount available for your provider and model.
                     Leave at 0% if you have not confirmed a discount.
                   </p>
                   <div className="grid gap-5 md:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Cache discount (%)</label>
-                      <input required type="number" min="0" max="100" value={workload.cacheDiscount} onChange={(e) => updateWorkload(workload.id, 'cacheDiscount', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
-                      <p className="mt-2 text-xs text-gray-500">Discount applied to repeated input tokens only.</p>
+                      <label htmlFor={`cache-discount-${workload.id}`} className="mb-2 block text-sm text-gray-300">Cache discount (%)</label>
+                      <input id={`cache-discount-${workload.id}`} required type="number" min="0" max="100" value={workload.cacheDiscount} onChange={(e) => updateWorkload(workload.id, 'cacheDiscount', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                      <p className="mt-2 text-xs text-gray-300">Discount applied to repeated input tokens only.</p>
                     </div>
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Batch discount (%)</label>
-                      <input required type="number" min="0" max="100" value={workload.batchDiscount} onChange={(e) => updateWorkload(workload.id, 'batchDiscount', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
-                      <p className="mt-2 text-xs text-gray-500">Discount applied to eligible remaining spend.</p>
+                      <label htmlFor={`batch-discount-${workload.id}`} className="mb-2 block text-sm text-gray-300">Batch discount (%)</label>
+                      <input id={`batch-discount-${workload.id}`} required type="number" min="0" max="100" value={workload.batchDiscount} onChange={(e) => updateWorkload(workload.id, 'batchDiscount', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                      <p className="mt-2 text-xs text-gray-300">Discount applied to eligible remaining spend.</p>
                     </div>
                   </div>
                 </div>
@@ -554,20 +556,20 @@ function App() {
                   <h4 className="mb-4 font-semibold text-emerald-400">Published API pricing (USD per 1 million tokens)</h4>
                   <div className="grid gap-5 md:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Input price ($)</label>
-                      <input required type="number" min="0" step="any" value={workload.inputPrice} onChange={(e) => updateWorkload(workload.id, 'inputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                      <label htmlFor={`input-price-${workload.id}`} className="mb-2 block text-sm text-gray-300">Input price ($)</label>
+                      <input id={`input-price-${workload.id}`} required type="number" min="0" step="any" value={workload.inputPrice} onChange={(e) => updateWorkload(workload.id, 'inputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
                     </div>
                     <div>
-                      <label className="mb-2 block text-sm text-gray-300">Output price ($)</label>
-                      <input required type="number" min="0" step="any" value={workload.outputPrice} onChange={(e) => updateWorkload(workload.id, 'outputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
+                      <label htmlFor={`output-price-${workload.id}`} className="mb-2 block text-sm text-gray-300">Output price ($)</label>
+                      <input id={`output-price-${workload.id}`} required type="number" min="0" step="any" value={workload.outputPrice} onChange={(e) => updateWorkload(workload.id, 'outputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-4 text-white" />
                     </div>
                   </div>
-                  <p className="mt-3 text-xs text-gray-500">Enter standard published prices for the selected model. Verify them on the provider's official pricing page.</p>
+                  <p className="mt-3 text-xs text-gray-300">Enter standard published prices for the selected model. Verify them on the provider's official pricing page.</p>
                 </div>
 
                 <div className="mt-7 border-t border-white/10 pt-6">
                   <h4 className="mb-2 font-semibold text-emerald-400">Top 3 model candidates</h4>
-                  <p className="mb-5 text-xs leading-6 text-gray-500">
+                  <p className="mb-5 text-xs leading-6 text-gray-300">
                     Enter up to three alternative models and their published prices.
                     Incomplete or zero-price candidates are excluded from recommendations.
                   </p>
@@ -579,25 +581,25 @@ function App() {
 
                         <div className="grid gap-4 md:grid-cols-2">
                           <div>
-                            <label className="mb-2 block text-sm text-gray-300">Provider</label>
-                            <select value={candidate.provider} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'provider', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-3 text-white">
+                            <label htmlFor={`candidate-provider-${workload.id}-${candidateIndex}`} className="mb-2 block text-sm text-gray-300">Provider</label>
+                            <select id={`candidate-provider-${workload.id}-${candidateIndex}`} value={candidate.provider} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'provider', e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#101a17] p-3 text-white">
                               {providers.map((provider) => <option key={provider}>{provider}</option>)}
                             </select>
                           </div>
 
                           <div>
-                            <label className="mb-2 block text-sm text-gray-300">Model name</label>
-                            <input value={candidate.model} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'model', e.target.value)} placeholder="Enter model name" className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white" />
+                            <label htmlFor={`candidate-model-${workload.id}-${candidateIndex}`} className="mb-2 block text-sm text-gray-300">Model name</label>
+                            <input id={`candidate-model-${workload.id}-${candidateIndex}`} value={candidate.model} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'model', e.target.value)} placeholder="Enter model name" className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white" />
                           </div>
 
                           <div>
-                            <label className="mb-2 block text-sm text-gray-300">Input price ($)</label>
-                            <input type="number" min="0" step="any" value={candidate.inputPrice} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'inputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white" />
+                            <label htmlFor={`candidate-input-price-${workload.id}-${candidateIndex}`} className="mb-2 block text-sm text-gray-300">Input price ($)</label>
+                            <input id={`candidate-input-price-${workload.id}-${candidateIndex}`} type="number" min="0" step="any" value={candidate.inputPrice} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'inputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white" />
                           </div>
 
                           <div>
-                            <label className="mb-2 block text-sm text-gray-300">Output price ($)</label>
-                            <input type="number" min="0" step="any" value={candidate.outputPrice} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'outputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white" />
+                            <label htmlFor={`candidate-output-price-${workload.id}-${candidateIndex}`} className="mb-2 block text-sm text-gray-300">Output price ($)</label>
+                            <input id={`candidate-output-price-${workload.id}-${candidateIndex}`} type="number" min="0" step="any" value={candidate.outputPrice} onChange={(e) => updateAlternative(workload.id, candidateIndex, 'outputPrice', Number(e.target.value))} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white" />
                           </div>
                         </div>
 
@@ -631,22 +633,22 @@ function App() {
               <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-7 text-center">
                 <p className="text-sm text-gray-300">Current monthly AI spend</p>
                 <h3 className="mt-2 text-3xl font-bold">{money(totalMonthlyCost)}</h3>
-                <p className="mt-2 text-sm text-gray-400">Current annual spend: {money(totalMonthlyCost * 12)}</p>
+                <p className="mt-2 text-sm text-gray-300">Current annual spend: {money(totalMonthlyCost * 12)}</p>
               </div>
 
               <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] p-7 text-center">
                 <p className="text-sm text-emerald-300">Estimated optimized monthly spend</p>
                 <h3 className="mt-3 text-4xl font-bold text-emerald-400">{money(totalOptimization.optimizedCost)}</h3>
-                <p className="mt-2 text-sm text-gray-400">Estimated annual spend: {money(totalOptimization.optimizedCost * 12)}</p>
+                <p className="mt-2 text-sm text-gray-300">Estimated annual spend: {money(totalOptimization.optimizedCost * 12)}</p>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-white/10 bg-black/30 p-5">
-                  <p className="text-sm text-gray-400">Estimated monthly savings</p>
+                  <p className="text-sm text-gray-300">Estimated monthly savings</p>
                   <p className="mt-2 text-2xl font-bold text-emerald-400">{money(totalOptimization.totalSavings)}</p>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-black/30 p-5">
-                  <p className="text-sm text-gray-400">Estimated annual savings</p>
+                  <p className="text-sm text-gray-300">Estimated annual savings</p>
                   <p className="mt-2 text-2xl font-bold text-emerald-400">{money(totalOptimization.totalSavings * 12)}</p>
                 </div>
               </div>
@@ -655,11 +657,11 @@ function App() {
 
               <div className="rounded-xl border border-white/10 bg-black/30 p-5">
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-gray-400">Caching savings</span>
+                  <span className="text-gray-300">Caching savings</span>
                   <span className="font-semibold text-emerald-400">{money(totalOptimization.cacheSavings)}</span>
                 </div>
                 <div className="mt-4 flex justify-between gap-4 text-sm">
-                  <span className="text-gray-400">Batch processing savings</span>
+                  <span className="text-gray-300">Batch processing savings</span>
                   <span className="font-semibold text-emerald-400">{money(totalOptimization.batchSavings)}</span>
                 </div>
                 <div className="mt-4 flex justify-between gap-4 border-t border-white/10 pt-4">
@@ -720,39 +722,39 @@ function App() {
                     <div className="flex flex-wrap justify-between gap-2">
                       <div>
                         <p className="font-semibold">{index + 1}. {item.model}</p>
-                        <p className="mt-1 text-sm text-gray-400">{item.provider}</p>
+                        <p className="mt-1 text-sm text-gray-300">{item.provider}</p>
                       </div>
                       <p className="font-bold text-emerald-400">{money(current.totalCost)}</p>
                     </div>
 
                     <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                       <div>
-                        <p className="text-gray-500">Input cost</p>
+                        <p className="text-gray-300">Input cost</p>
                         <p className="mt-1">{money(current.inputCost)}</p>
                       </div>
                       <div>
-                        <p className="text-gray-500">Output cost</p>
+                        <p className="text-gray-300">Output cost</p>
                         <p className="mt-1">{money(current.outputCost)}</p>
                       </div>
                       <div>
-                        <p className="text-gray-500">Caching savings</p>
+                        <p className="text-gray-300">Caching savings</p>
                         <p className="mt-1 text-emerald-400">{money(optimized.cacheSavings)}</p>
                       </div>
                       <div>
-                        <p className="text-gray-500">Batch savings</p>
+                        <p className="text-gray-300">Batch savings</p>
                         <p className="mt-1 text-emerald-400">{money(optimized.batchSavings)}</p>
                       </div>
                     </div>
 
                     <div className="mt-4 border-t border-white/10 pt-4 text-sm">
                       <div className="flex justify-between gap-3">
-                        <span className="text-gray-400">Optimized monthly cost</span>
+                        <span className="text-gray-300">Optimized monthly cost</span>
                         <span className="font-bold text-emerald-400">{money(optimized.optimizedCost)}</span>
                       </div>
-                      <p className="mt-3 text-gray-400">Task: {item.taskType}</p>
-                      <p className="text-gray-400">Quality requirement: {item.qualityRequirement}</p>
-                      <p className="text-gray-400">Repeated-prefix share: {item.repeatedPrefixShare}%</p>
-                      <p className="text-gray-400">Batch-eligible share: {item.batchEligibleShare}%</p>
+                      <p className="mt-3 text-gray-300">Task: {item.taskType}</p>
+                      <p className="text-gray-300">Quality requirement: {item.qualityRequirement}</p>
+                      <p className="text-gray-300">Repeated-prefix share: {item.repeatedPrefixShare}%</p>
+                      <p className="text-gray-300">Batch-eligible share: {item.batchEligibleShare}%</p>
                     </div>
 
                     <div className="mt-5 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-5">
@@ -761,7 +763,7 @@ function App() {
                       </h4>
 
                       {comparisons.length === 0 ? (
-                        <p className="mt-3 text-sm text-gray-400">
+                        <p className="mt-3 text-sm text-gray-300">
                           Enter a model name and at least one non-zero published price to see recommendations.
                         </p>
                       ) : (
@@ -771,7 +773,7 @@ function App() {
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                   <p className="font-semibold">#{rank + 1} {entry.candidate.model}</p>
-                                  <p className="mt-1 text-xs text-gray-400">{entry.candidate.provider}</p>
+                                  <p className="mt-1 text-xs text-gray-300">{entry.candidate.provider}</p>
                                 </div>
                                 <p className="font-bold text-emerald-400">
                                   {money(entry.comparison.alternativeMonthlyCost)}/mo
@@ -784,7 +786,7 @@ function App() {
                                     ? 'Quality validated'
                                     : 'Quality not yet validated'}
                                 </span>
-                                <span className={entry.comparison.monthlySavings > 0 ? 'text-emerald-400' : 'text-gray-400'}>
+                                <span className={entry.comparison.monthlySavings > 0 ? 'text-emerald-400' : 'text-gray-300'}>
                                   {entry.comparison.monthlySavings > 0
                                     ? `${money(entry.comparison.monthlySavings)} estimated monthly savings`
                                     : entry.comparison.monthlySavings < 0
@@ -797,7 +799,7 @@ function App() {
                         </div>
                       )}
 
-                      <p className="mt-4 text-xs leading-5 text-gray-500">
+                      <p className="mt-4 text-xs leading-5 text-gray-300">
                         Ranked by estimated monthly price, not benchmark quality.
                         Quality validation is based on the checkbox you selected.
                         Verify prices and test the models on your actual workload.
@@ -808,32 +810,32 @@ function App() {
                       <h4 className="flex items-center gap-2 font-semibold text-sky-300">
                         <Route size={18} /> Smart Model Routing
                       </h4>
-                      <p className="mt-3 text-sm text-gray-400">Recommended model for this workload</p>
+                      <p className="mt-3 text-sm text-gray-300">Recommended model for this workload</p>
                       <p className="mt-1 font-semibold text-white">
                         {routing.selectedModel} ({routing.selectedProvider})
                       </p>
 
                       <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                         <div>
-                          <p className="text-gray-500">Current monthly cost</p>
+                          <p className="text-gray-300">Current monthly cost</p>
                           <p className="mt-1">{money(routing.currentMonthlyCost)}</p>
                         </div>
                         <div>
-                          <p className="text-gray-500">Routed monthly cost</p>
+                          <p className="text-gray-300">Routed monthly cost</p>
                           <p className="mt-1">{money(routing.recommendedMonthlyCost)}</p>
                         </div>
                         <div>
-                          <p className="text-gray-500">Monthly savings</p>
+                          <p className="text-gray-300">Monthly savings</p>
                           <p className="mt-1 text-emerald-400">{money(routing.monthlySavings)}</p>
                         </div>
                         <div>
-                          <p className="text-gray-500">Annual savings</p>
+                          <p className="text-gray-300">Annual savings</p>
                           <p className="mt-1 text-emerald-400">{money(routing.annualSavings)}</p>
                         </div>
                       </div>
 
                       <p className="mt-4 text-sm text-gray-300">{routing.recommendation}</p>
-                      <p className="mt-2 text-xs leading-5 text-gray-500">
+                      <p className="mt-2 text-xs leading-5 text-gray-300">
                         Routing selects the cheapest complete alternative marked as quality-validated.
                         It is a recommendation only and does not automatically move API traffic.
                       </p>
@@ -842,7 +844,7 @@ function App() {
                 )
               })}
 
-              <p className="text-xs leading-6 text-gray-500">
+              <p className="text-xs leading-6 text-gray-300">
                 Estimates use the standard prices and discount assumptions you entered.
                 Caching savings apply only to repeated input tokens. Batch savings apply
                 to remaining eligible spend after caching, preventing double-counting.
@@ -862,7 +864,7 @@ function App() {
       </section>
 
       <footer id="about" className="border-t border-white/10 px-6 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-gray-500 md:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-gray-300 md:flex-row">
           <p>© 2026 TokenPilot. Built for smarter AI spending.</p>
           <p>Understand costs. Optimize intelligently.</p>
         </div>
