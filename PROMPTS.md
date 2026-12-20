@@ -1,72 +1,63 @@
-# TokenPilot – AI Prompts
+# TokenPilot – Prompts
 
-## Purpose
+## 1. Purpose
 
-This document defines the planned prompts for converting plain-English workload descriptions into structured data.
+This document describes the prompt approach for collecting workload information and helping users understand LLM cost optimization.
 
-## 1. Workload Extraction Prompt
+## 2. Workload Information
 
-### System Prompt
+The application uses structured workload inputs such as:
 
-You are an AI workload configuration assistant.
+- AI provider and model
+- Monthly input tokens
+- Monthly output tokens
+- Type of task
+- Required quality level
+- Repeated prompt or prefix usage
+- Batch processing eligibility
 
-Your task is to understand a user's description of their AI API usage and extract workload information into structured JSON.
+These inputs help estimate costs and identify possible optimization opportunities.
 
-Only use information explicitly provided by the user.
+## 3. Example Workload Intake Prompt
 
-Do not invent missing values. Use null for missing information.
+The following is an example prompt that could be used by an AI assistant to collect workload information:
 
-### User Prompt Example
+"You are an AI workload assistant. Help the user describe their LLM API usage. Ask for the provider, model, monthly input tokens, monthly output tokens, task type, and required quality level. Organize the information into a structured format. If information is missing or unclear, ask the user to confirm it. Never invent usage values or pricing."
 
-"I use GPT-4.1 for 10,000 requests per month. Each request uses 1,000 input tokens and 500 output tokens. The task is code generation and quality must be high."
+## 4. Structured Output Example
 
-### Expected JSON Structure
+A structured workload record may contain:
 
-```json
-{
-  "provider": "OpenAI",
-  "model": "GPT-4.1",
-  "requests": 10000,
-  "inputTokens": 1000,
-  "outputTokens": 500,
-  "taskType": "Code generation",
-  "qualityRequirement": "High"
-}
-```
+- Provider
+- Model
+- Input token usage
+- Output token usage
+- Task category
+- Quality requirement
+- Caching eligibility
+- Batch processing eligibility
 
-## 2. Validation Rules
+The application uses workload information for its cost estimation and optimization calculations.
 
-The application should validate extracted data before calculation.
+## 5. Validation and User Review
 
-- Provider must be supported.
-- Model name must be provided.
-- Requests must be a positive number.
-- Input and output token counts must be valid numbers.
-- Task type must be identified or requested.
-- Quality requirement must be identified or requested.
-- Missing values must be shown to the user.
+Before calculations, workload information should be checked for missing or invalid values.
 
-## 3. User Review
+Users should review the entered information and correct mistakes before relying on the estimated results.
 
-Before calculating costs:
+## 6. Fallback Approach
 
-1. Display extracted workload information.
-2. Highlight inferred or missing values.
-3. Allow users to edit the information.
-4. Ask the user to confirm the values.
-5. Calculate only after confirmation.
+If AI-based workload intake is unavailable, users can enter their workload details manually through the application interface.
 
-## 4. Error Handling
+The current TokenPilot implementation uses manual workload inputs and deterministic calculations. It does not currently connect to a live LLM API for prompt processing.
 
-If AI extraction fails:
+## 7. Important Limitations
 
-- Show a clear error message.
-- Allow manual workload entry.
-- Never calculate using invalid data.
-- Do not silently replace missing values with invented values.
+- Example prompts are documentation examples.
+- AI-based intake is not currently implemented as a live integration.
+- Results depend on the workload information entered by the user.
+- Cost estimates use configured pricing assumptions.
 
-## 5. Current Implementation Status
+## 8. Conclusion
 
-The current TokenPilot application uses manual workload input.
-
-AI-powered natural-language extraction and structured JSON validation are planned features and are not yet connected to an LLM API.
+A structured prompt approach can make workload collection clearer and more consistent. TokenPilot currently provides a manual input workflow for collecting the information needed for cost estimation.

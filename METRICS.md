@@ -2,65 +2,65 @@
 
 ## 1. Purpose
 
-This document defines the key metrics that can be used to evaluate TokenPilot's performance and user experience.
+This document defines the key metrics that could be used to evaluate TokenPilot's performance, usability, and potential business value.
 
-## 2. Acquisition Metrics
+## 2. Product Usage Metrics
 
-These metrics measure how users discover the application.
+| Metric | Description |
+|---|---|
+| Website Visits | Number of visitors to the application |
+| Calculator Usage | Number of users who perform a cost calculation |
+| Workload Entries | Number of workloads entered by users |
+| Returning Visitors | Visitors who return to use the application |
+| Session Duration | Time users spend interacting with the application |
 
-- Website visitors.
-- Unique visitors.
-- Traffic sources.
-- GitHub repository visits.
+## 3. Optimization Metrics
 
-## 3. Activation Metrics
+| Metric | Description |
+|---|---|
+| Estimated Monthly Savings | Difference between estimated current and optimized monthly costs |
+| Estimated Annual Savings | Estimated monthly savings multiplied by twelve |
+| Model Comparisons | Number of model comparisons performed |
+| Optimization Opportunities | Number of possible cost-saving recommendations displayed |
 
-These metrics measure whether users successfully use the main product features.
+These values represent application estimates, not verified reductions in actual provider bills.
 
-- Number of users who enter workload details.
-- Number of completed cost calculations.
-- Percentage of users who complete a calculation.
-- Time taken to complete the first calculation.
+## 4. Technical Quality Metrics
 
-## 4. Engagement Metrics
+The following metrics can help evaluate application quality:
 
-These metrics measure continued product usage.
+- Production build success
+- Automated test results
+- Lighthouse performance score
+- Lighthouse accessibility score
+- Lighthouse best-practices score
+- Application loading and responsiveness
 
-- Number of workloads created.
-- Number of model comparisons.
-- Returning users.
-- Number of optimization reports viewed.
+## 5. Current Quality Results
 
-## 5. Retention Metrics
+The following Lighthouse results were observed during testing of the deployed application:
 
-These metrics measure whether users return to TokenPilot.
+| Category | Score |
+|---|---:|
+| Performance | 97 |
+| Accessibility | 100 |
+| Best Practices | 100 |
 
-- Daily active users.
-- Weekly active users.
-- Returning visitor percentage.
-- Repeat calculation sessions.
+These are observed test results and may vary between runs and devices.
 
-## 6. Business Metrics
+## 6. Future Analytics
 
-Potential future business metrics include:
+Future versions could track:
 
-- Price alert registrations.
-- Premium subscriptions.
-- Monthly recurring revenue.
-- Customer acquisition cost.
+- Actual calculator completion rate
+- User feedback
+- Most frequently selected providers
+- Most commonly used workload types
+- Returning user rate
+- Lead conversion rate
 
-These metrics are not currently measured because the prototype does not have a production analytics or payment system.
+Analytics and backend lead tracking are not currently implemented.
 
-## 7. Current Project Status
+## 7. Conclusion
 
-The current prototype supports workload entry, cost calculations, model comparisons, and browser-based persistence.
-
-No verified production usage, customer retention, or revenue figures are available yet.
-
-## 8. Future Measurement Plan
-
-Future versions can introduce privacy-conscious analytics to measure completed calculations, returning users, and feature usage.
-
-Metrics should be reviewed regularly to identify usability problems and opportunities for improvement.
-
-All reported results should be based on actual collected data rather than estimates presented as real performance.
+These metrics provide a framework for evaluating TokenPilot's usability, technical quality, and potential impact. Actual user analytics would be required to measure real adoption and customer outcomes.

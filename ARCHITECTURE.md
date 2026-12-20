@@ -2,74 +2,75 @@
 
 ## 1. Project Overview
 
-TokenPilot is a React and TypeScript web application designed to estimate and optimize Large Language Model (LLM) API costs.
+TokenPilot is a React and TypeScript web application designed to help users understand and optimize their Large Language Model (LLM) API costs.
+
+The application compares AI model pricing, estimates monthly costs, and provides cost-saving recommendations based on workload information.
 
 ## 2. Technology Stack
 
-- React – User interface
-- TypeScript – Application logic and type safety
-- Vite – Development server and build tool
-- Tailwind CSS – Styling
-- Lucide React – Icons
-- Browser Local Storage – Saving workload information
+- Frontend: React
+- Programming Language: TypeScript
+- Build Tool: Vite
+- Styling: Tailwind CSS
+- Icons: Lucide React
+- Testing: Vitest
+- Data Persistence: Browser localStorage
+- Deployment: Vercel
+- Version Control: Git and GitHub
 
 ## 3. Application Structure
 
-```text
-tokenpilot/
-├── public/
-├── src/
-│   ├── App.tsx
-│   ├── modelOptimizer.ts
-│   ├── routingEngine.ts
-│   ├── main.tsx
-│   └── index.css
-├── index.html
-├── package.json
-├── README.md
-└── ARCHITECTURE.md
-```
+- `src/App.tsx` – Main application interface and user interactions.
+- `src/modelOptimizer.ts` – Model cost comparison and optimization calculations.
+- `src/routingEngine.ts` – Model routing recommendations.
+- `src/modelOptimizer.test.ts` – Automated tests for cost optimization logic.
+- `src/App.css` – Application component styling.
+- `src/index.css` – Global styling.
+- `src/main.tsx` – Application entry point.
+- `public/` – Static assets.
+- `.github/workflows/ci.yml` – Continuous integration workflow.
 
-## 4. Main Modules
+## 4. Application Flow
 
-### App.tsx
-Handles the user interface, workload inputs, calculator, results, and saved application state.
+1. The user enters workload and AI usage information.
+2. The application processes the provided inputs.
+3. The cost optimization module estimates current and optimized costs.
+4. The routing engine recommends suitable model options.
+5. The application displays estimated savings and optimization details.
+6. Workload information is stored in browser localStorage for persistence.
 
-### modelOptimizer.ts
-Calculates model costs, monthly savings, annual savings, and cost comparisons.
+## 5. Core Modules
 
-### routingEngine.ts
-Evaluates quality-validated model alternatives and recommends a lower-cost option when available.
+### Model Optimizer
 
-## 5. Data Flow
+The model optimizer compares model costs and calculates estimated savings using workload information and pricing assumptions.
 
-1. User enters AI workload details.
-2. Application validates and stores the workload information.
-3. The cost engine calculates current monthly spending.
-4. The optimizer compares alternative models.
-5. The routing engine identifies suitable lower-cost alternatives.
-6. Results are displayed to the user.
+### Routing Engine
 
-## 6. Data Storage
+The routing engine evaluates available model candidates and recommends suitable options based on cost and quality considerations.
 
-Browser Local Storage is used to preserve workload information and calculation state across page refreshes.
+### User Interface
 
-## 7. Cost Calculation
+The React interface provides workload inputs, cost calculations, recommendations, and optimization results.
 
-Monthly cost is calculated using:
+### Data Persistence
 
-Input Cost = (Requests × Input Tokens / 1,000,000) × Input Price
+Browser localStorage is used to retain saved workload information between page visits.
 
-Output Cost = (Requests × Output Tokens / 1,000,000) × Output Price
+## 6. Testing and Deployment
 
-Total Monthly Cost = Input Cost + Output Cost
+Vitest is used to test the cost optimization logic. The project also uses a production build check through Vite and TypeScript.
 
-All prices are estimates based on values entered by the user.
+The application is deployed using Vercel and the source code is maintained in GitHub.
 
-## 8. Current Limitations
+## 7. Current Limitations
 
-- No production backend is connected yet.
-- No real AI-powered natural-language intake is implemented yet.
-- No user authentication is implemented.
-- Results are stored locally in the browser.
-- Model prices are entered manually.
+- Cost estimates depend on configured pricing assumptions.
+- Live LLM API integration is not implemented.
+- Backend lead capture is not implemented.
+- Public shareable report generation is not implemented.
+- Results are estimates and should be validated against actual provider billing.
+
+## 8. Conclusion
+
+TokenPilot demonstrates a modular frontend architecture for estimating LLM costs, comparing models, and suggesting optimization opportunities.

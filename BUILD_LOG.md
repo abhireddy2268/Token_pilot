@@ -1,31 +1,48 @@
 # TokenPilot – Build Log
 
-## Day 1 – Project Setup
+## Day 1 – December 15, 2026
+- Reviewed the assignment requirements.
+- Planned the TokenPilot application structure and features.
 - Created the React and TypeScript project using Vite.
-- Configured the development environment.
-- Installed required dependencies.
+- Installed the required dependencies.
+- Started the development server and verified the initial application.
 
-## Day 2 – User Interface
-- Developed the landing page.
+## Day 2 – December 16, 2026
+- Designed the main application layout.
+- Created the initial user interface.
 - Added navigation and feature sections.
-- Created the initial calculator interface.
+- Worked on the visual design and responsive layout.
 
-## Day 3 – Workload Management
-- Added workload input fields.
-- Implemented multiple workload support.
-- Added workload editing and removal.
+## Day 3 – December 17, 2026
+- Implemented workload input fields.
+- Added AI provider and model selection options.
+- Worked on workload information handling.
+- Added browser localStorage persistence.
 
-## Day 4 – Cost Optimization
-- Implemented monthly and annual cost calculations.
-- Added model comparison functionality.
-- Developed the model routing engine.
+## Day 4 – December 18, 2026
+- Developed the model cost optimization logic.
+- Implemented cost comparison calculations.
+- Added model routing recommendations.
+- Connected the calculation modules to the user interface.
 
-## Day 5 – Results and Persistence
-- Added optimization results and savings breakdown.
-- Implemented browser Local Storage.
-- Tested workload persistence after page refresh.
+## Day 5 – December 19, 2026
+- Improved the cost calculator and results presentation.
+- Added optimization breakdowns and savings estimates.
+- Created automated tests using Vitest.
+- Prepared project documentation.
 
-## Day 6 – Documentation and Testing
-- Created project documentation.
-- Ran the production build using npm run build.
-- Verified that the production build completed successfully.
+## Day 6 – December 20, 2026
+- Reviewed and tested the application.
+- Fixed accessibility and text contrast issues.
+- Ran the production build successfully.
+- Verified automated tests and GitHub Actions.
+- Deployed the application using Vercel.
+- Checked the deployed application using Lighthouse.
+
+## Final Status
+
+The TokenPilot frontend application is deployed and accessible online.
+
+Live URL: https://token-pilot-ashy.vercel.app/
+
+The development log summarizes the six-day assignment work. Git commit timestamps reflect when changes were actually committed.

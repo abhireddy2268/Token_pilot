@@ -1,33 +1,52 @@
-# Pricing Sources
+# TokenPilot – Pricing Sources
 
-## Purpose
+## 1. Purpose
 
-This document explains how TokenPilot handles AI model pricing.
+This document records official pricing references for major LLM providers. These sources can be used to review and update model input-token and output-token pricing.
 
-## Pricing Method
+## 2. Official Provider Pricing References
 
-TokenPilot currently uses manually entered input-token and output-token prices.
+| Provider | Official Pricing Page |
+|---|---|
+| OpenAI | https://openai.com/api/pricing/ |
+| Anthropic | https://www.anthropic.com/pricing |
+| Google Gemini | https://ai.google.dev/gemini-api/docs/pricing |
+| Mistral AI | https://mistral.ai/pricing |
+| Cohere | https://cohere.com/pricing |
+| DeepSeek | https://api-docs.deepseek.com/quick_start/pricing |
 
-Prices are expressed in USD per one million tokens.
+## 3. Pricing Information to Track
 
-## Official Provider Pricing Pages
+For every model, the following information should be recorded:
 
-The following official pages can be used to verify model prices:
+- Provider name
+- Model name
+- Input-token price
+- Output-token price
+- Pricing unit and currency
+- Date the pricing was checked
+- Official source URL
 
-- OpenAI: https://openai.com/api/pricing/
-- Anthropic: https://www.anthropic.com/pricing
-- Google Gemini: https://ai.google.dev/gemini-api/docs/pricing
-- Mistral: https://mistral.ai/pricing
-- DeepSeek: https://api-docs.deepseek.com/quick_start/pricing
+## 4. Pricing Assumptions
 
-## Important Notes
+TokenPilot uses configured pricing values for its cost estimation and model comparison calculations.
 
-- Prices can change over time.
-- Users should verify prices on official provider websites.
-- TokenPilot does not currently fetch live prices automatically.
-- Users are responsible for entering accurate pricing information.
-- Actual API costs may vary depending on model, usage, discounts, and provider terms.
+The application does not currently fetch live pricing from provider APIs. Therefore:
 
-## Future Improvement
+- Displayed costs are estimates.
+- Provider prices may change over time.
+- Actual billing may differ because of usage, discounts, caching, and other provider-specific conditions.
+- Pricing values should be checked against the official provider pages before production use.
 
-A future version can retrieve verified model pricing from official provider sources and provide automatic price updates.
+## 5. Update Process
+
+1. Visit the official provider pricing page.
+2. Select the exact model being reviewed.
+3. Record input and output prices separately.
+4. Record the date of verification.
+5. Update the application's configured pricing values.
+6. Run the automated tests and production build.
+
+## 6. Disclaimer
+
+All pricing references are provided for research and estimation purposes. Users should verify current prices directly with their selected AI provider before making purchasing or infrastructure decisions.

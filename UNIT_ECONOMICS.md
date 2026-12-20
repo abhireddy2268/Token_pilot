@@ -1,84 +1,75 @@
 # TokenPilot – Unit Economics
 
-## 1. Overview
+## 1. Purpose
 
-TokenPilot is a web application designed to help developers and businesses understand and optimize their Large Language Model (LLM) API expenses.
+This document describes the potential cost structure and business model of TokenPilot.
 
-The initial product is planned as a free cost optimization tool. Its purpose is to attract users by providing useful cost estimates and model comparisons.
+TokenPilot is currently a frontend demonstration project. The following analysis is illustrative and does not represent actual business revenue or operating costs.
 
-## 2. Revenue Model
+## 2. Potential Revenue Model
 
-The initial version of TokenPilot does not generate revenue.
+Possible future revenue streams include:
 
-Potential future revenue opportunities include:
+- Freemium access to basic cost calculations.
+- Paid plans for advanced reporting.
+- Team subscriptions for businesses.
+- Premium analytics and optimization features.
 
-- Premium cost analytics.
-- Team and organization dashboards.
-- Automated price monitoring.
-- Advanced optimization reports.
-- Business subscriptions.
+These are proposed business opportunities. TokenPilot does not currently charge users.
 
-These are possible future business models, not existing revenue streams.
+## 3. Potential Operating Costs
 
-## 3. Main Operating Costs
+Possible operating expenses include:
 
-Potential operating expenses include:
+| Cost Category | Description |
+|---|---|
+| Hosting | Website hosting and deployment |
+| Domain | Custom domain registration and renewal |
+| Backend Infrastructure | Server and database hosting |
+| AI API Usage | Cost of any future AI-powered features |
+| Analytics | Website usage and product analytics tools |
+| Maintenance | Development and application updates |
 
-- Website hosting.
-- Database hosting.
-- Domain registration.
-- LLM API usage.
-- Transactional email services.
-- Monitoring and maintenance.
+Actual costs would depend on usage, selected services, and infrastructure requirements.
 
-The current prototype uses browser Local Storage and does not require a production database.
+## 4. Example Subscription Scenario
 
-## 4. Cost Control Strategy
+The following is a hypothetical example for future planning.
 
-TokenPilot should keep operating expenses low during its early development stage.
+Assume:
+- Monthly subscription price: $10
+- Paying customers: 100
 
-Possible cost-control measures include:
+Estimated monthly revenue:
 
-- Using free hosting tiers where suitable.
-- Limiting unnecessary external API requests.
-- Setting daily LLM API spending limits.
-- Caching repeated requests.
-- Monitoring application usage.
-- Avoiding unnecessary infrastructure.
+100 × $10 = **$1,000**
 
-Any future LLM-powered workload extraction should have a hard daily API spending limit of $5 or less.
+Estimated annual revenue:
 
-## 5. Customer Value
+$1,000 × 12 = **$12,000**
 
-The main customer benefit is improved visibility into AI API spending.
+This is a simple revenue illustration before expenses, taxes, refunds, or payment processing fees. It is not actual TokenPilot revenue.
 
-For example, a developer can enter monthly requests, token usage, and model prices to estimate monthly expenses.
+## 5. Unit Economics to Track
 
-TokenPilot can then compare alternative models and estimate possible savings.
+Future business operations could measure:
 
-These savings are estimates and depend on the accuracy of user-provided prices and usage information.
+- Customer Acquisition Cost (CAC)
+- Monthly Recurring Revenue (MRR)
+- Annual Recurring Revenue (ARR)
+- Customer Lifetime Value (LTV)
+- Gross margin
+- Customer churn rate
+- Infrastructure cost per active customer
 
-## 6. Illustrative Example
+## 6. Current Business Status
 
-Consider a hypothetical application with:
+- TokenPilot is currently a free frontend application.
+- No paid subscription system is implemented.
+- No actual customer revenue is recorded.
+- No verified customer acquisition cost is available.
+- Backend billing and payment processing are not implemented.
 
-- Current monthly AI spending: $100.
-- Estimated optimized monthly spending: $80.
-- Estimated monthly savings: $20.
-- Estimated annual savings: $240.
+## 7. Conclusion
 
-This is an illustrative calculation, not an actual customer result or guaranteed saving.
-
-## 7. Business Sustainability
-
-For long-term sustainability, TokenPilot would need to balance customer acquisition, infrastructure expenses, support costs, and potential subscription revenue.
-
-The product should demonstrate measurable customer value before introducing paid plans.
-
-## 8. Current Business Status
-
-TokenPilot is currently a prototype developed as part of a web development internship assignment.
-
-There are no verified paying customers, actual revenue figures, or measured operating costs yet.
-
-Future business decisions should be based on real customer conversations, product usage, and operating cost data.
+Unit economics can help evaluate the financial sustainability of TokenPilot if it becomes a commercial product. Actual customer, revenue, and operating-cost data would be required before making business profitability claims.

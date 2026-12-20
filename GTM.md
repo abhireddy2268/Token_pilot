@@ -1,72 +1,79 @@
-# TokenPilot – Go-To-Market Strategy
+# TokenPilot – Go-to-Market Strategy
 
 ## 1. Product Overview
 
-TokenPilot is an LLM Cost Optimizer designed to help developers, startups, and businesses understand their AI API spending.
+TokenPilot is a web-based LLM Cost Optimizer designed to help developers, startups, and businesses understand and reduce their AI API spending.
 
-As more applications use large language models, API costs can become difficult to manage. TokenPilot helps users estimate their current spending and explore possible cost-saving opportunities.
+It compares configured model costs and provides estimated savings and model-routing recommendations.
 
-## 2. Target Customers
+## 2. Target Audience
 
-Our primary target customers are:
+The initial target users are:
 
-- Students learning AI development.
-- Independent developers building AI applications.
-- Early-stage startups using LLM APIs.
-- Small software development teams.
-- Businesses experimenting with generative AI.
+- Individual developers using LLM APIs
+- Students learning AI application development
+- Startups building AI-powered products
+- Small businesses using AI services
+- Development teams managing API usage costs
 
-## 3. Customer Problems
+## 3. User Problems
 
-Customers may face several challenges:
+Potential users may face challenges such as:
 
-- Difficulty understanding token-based pricing.
-- Increasing monthly AI API expenses.
-- Uncertainty about choosing cheaper models.
-- Lack of visibility into potential savings.
-- Difficulty comparing different providers.
+- Increasing LLM API expenses
+- Difficulty comparing model prices
+- Choosing models for different workloads
+- Understanding the impact of input and output tokens
+- Identifying opportunities for caching and batch processing
 
 ## 4. Value Proposition
 
-TokenPilot provides a simple interface for entering AI workloads, estimating API costs, comparing model alternatives, and identifying potential savings.
+TokenPilot aims to make LLM cost optimization easier by providing:
 
-The main value proposition is:
-
-**Understand your AI spending. Find opportunities to optimize. Make informed decisions.**
+- A simple workload cost calculator
+- Estimated monthly and annual savings
+- Model cost comparisons
+- Model-routing recommendations
+- Optimization breakdowns
 
 ## 5. Marketing Channels
 
-Potential customer acquisition channels include:
+Possible initial marketing channels include:
 
-- LinkedIn posts targeting developers and startup founders.
-- Developer communities and discussion forums.
-- Technical blog articles about LLM cost optimization.
-- GitHub project demonstrations.
-- Student technology communities.
-- Short educational videos explaining AI pricing.
+- LinkedIn posts targeting developers
+- Developer communities and forums
+- Technology-focused social media content
+- Student and startup communities
+- Product launch platforms
 
-## 6. Customer Acquisition Strategy
+## 6. Launch Strategy
 
-The initial strategy is to offer a free calculator that does not require login.
+A practical initial launch plan:
 
-Users can enter workload details and view estimated costs. Clear explanations and useful results can encourage users to share the tool with other developers.
+1. Publish the application online.
+2. Share a product introduction with screenshots.
+3. Explain the cost optimization problem.
+4. Demonstrate the calculator using sample workloads.
+5. Collect feedback from early users.
+6. Improve the application based on feedback.
 
-Future improvements may include email-based price alerts and shareable optimization reports.
+## 7. Success Measurement
 
-## 7. Success Metrics
+Initial success can be evaluated using:
 
-The following metrics can help measure product performance:
+- Website visits
+- Calculator usage
+- Completed workload entries
+- Returning visitors
+- User feedback
+- Potential customer interest
 
-- Number of website visitors.
-- Number of completed cost calculations.
-- Number of returning users.
-- Number of report shares.
-- Number of price alert registrations.
+## 8. Current Status
 
-## 8. Future Growth
+TokenPilot has a deployed frontend application. The marketing channels and launch activities listed above are proposed strategies, not completed campaigns.
 
-Future versions may include live pricing updates, CSV imports, AI-powered workload intake, and team-level cost reports.
+Backend lead capture and customer analytics are not currently implemented.
 
-## 9. Current Status
+## 9. Conclusion
 
-TokenPilot is currently a developing prototype. The marketing channels and customer acquisition strategies described above are proposed plans, not measured results. Real customer feedback and usage data will be needed before making growth claims.
+The go-to-market strategy focuses on reaching developers and businesses that use LLM APIs, demonstrating the value of cost transparency, and improving the product through user feedback.

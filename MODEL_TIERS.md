@@ -1,64 +1,84 @@
-# AI Model Tiers
+# TokenPilot – Model Tiers
 
-## Purpose
+## 1. Overview
 
-TokenPilot uses model tiers to help users understand the trade-off between AI model cost, speed, and quality.
+TokenPilot groups Large Language Models (LLMs) into three practical tiers to help users compare estimated cost and capability.
 
-## 1. Flagship Models
+The tiers are intended as general guidance. Actual performance depends on the model, task, prompt, and evaluation requirements.
 
-Flagship models are designed for complex tasks that require strong reasoning and high-quality responses.
+## 2. Model Categories
 
-Typical use cases:
-- Complex reasoning
-- Advanced coding
-- Detailed analysis
-- Important business tasks
+### Tier 1 – Budget Models
 
-## 2. Mid-Tier Models
+**Purpose:** Lower-cost tasks and high-volume workloads.
 
-Mid-tier models balance performance, cost, and speed.
-
-Typical use cases:
-- General coding
-- Content generation
-- Summarization
-- Customer support
-
-## 3. Small Models
-
-Small models are generally designed for lower-cost and faster tasks.
-
-Typical use cases:
-- Simple classification
-- Basic text extraction
+Suitable use cases:
+- Text classification
+- Simple question answering
+- Data extraction
 - Short summaries
-- Repetitive tasks
+- Basic customer support
 
-## Provider Coverage
+Main consideration:
+- Prioritize lower cost when the task does not require advanced reasoning.
 
-TokenPilot is designed to support:
+### Tier 2 – Balanced Models
 
-- OpenAI
-- Anthropic
-- Google Gemini
-- Mistral
-- DeepSeek
-- Hosted open-weight models
+**Purpose:** Everyday workloads requiring a balance of cost and quality.
 
-## Selection Considerations
+Suitable use cases:
+- Content generation
+- General-purpose assistants
+- Document summarization
+- Moderate reasoning
+- Business automation
 
-Model selection should consider:
+Main consideration:
+- Balance estimated token cost with the quality required by the workload.
 
-1. Input and output token prices.
-2. Required response quality.
-3. Task complexity.
-4. Response speed.
-5. Monthly usage.
+### Tier 3 – Premium Models
 
-## Important Note
+**Purpose:** Complex workloads requiring stronger reasoning or higher-quality output.
 
-This document describes general model categories, not a verified ranking of individual models.
+Suitable use cases:
+- Complex reasoning
+- Coding assistance
+- Detailed analysis
+- Multi-step problem solving
+- High-value business tasks
 
-Users should check official provider documentation and benchmark results before selecting a model for production use.
+Main consideration:
+- Use premium models when the additional capability justifies the higher estimated cost.
 
-TokenPilot currently relies on manually entered prices and user-provided quality validation.
+## 3. Model Selection Factors
+
+TokenPilot's model comparison approach considers:
+
+- Provider and model
+- Input-token pricing
+- Output-token pricing
+- Estimated monthly token usage
+- Required quality level
+- Workload suitability
+
+## 4. Routing Strategy
+
+A practical model-routing strategy is:
+
+1. Identify the task and required quality.
+2. Consider lower-cost models first.
+3. Compare estimated input and output costs.
+4. Avoid selecting a cheaper model if it does not meet the required quality.
+5. Recommend a suitable model based on the configured candidate information.
+
+## 5. Important Limitations
+
+- Model tiers are general categories, not official provider rankings.
+- Model capabilities and prices can change.
+- TokenPilot does not currently perform live model benchmarking.
+- Quality suitability is based on configured application information, not independent real-time evaluation.
+- Users should validate recommendations with their own workloads.
+
+## 6. Conclusion
+
+Model tiers help users understand the trade-off between cost and capability. TokenPilot aims to make model selection more transparent through estimated cost comparisons and routing recommendations.

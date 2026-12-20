@@ -1,53 +1,70 @@
 # TokenPilot – Landing Page Copy
 
-## Main Headline
+## 1. Hero Section
 
-Stop Overpaying for AI APIs.
+### Stop Overpaying for AI APIs
 
-## Subheadline
+Discover cheaper AI models, optimize your API usage, and reduce your estimated LLM costs without compromising the quality your workload needs.
 
-Discover cheaper AI models, optimize your API usage, and reduce your LLM costs without compromising quality.
+**Primary Call to Action:** Calculate My Savings
 
-## Primary Call to Action
+**Secondary Call to Action:** See How It Works
 
-Calculate My Savings
+## 2. Value Proposition
 
-## Secondary Call to Action
+### Make Every AI Token Count
 
-See How It Works
+Understand your LLM spending and discover opportunities to improve cost efficiency.
 
-## Product Benefits
+TokenPilot helps you compare model costs, estimate savings, and explore smarter model-routing options.
+
+## 3. Key Features
 
 ### Cost Intelligence
 
-Understand your monthly AI API expenses with a clear cost breakdown.
+Understand estimated input-token and output-token costs across configured AI models.
 
 ### Model Comparison
 
-Compare alternative AI models and identify potentially cheaper options.
+Compare available model options and explore lower-cost alternatives.
 
-### Smart Optimization
+### Smart Recommendations
 
-Explore caching, batch processing, and model routing opportunities.
+Review model-routing suggestions based on workload requirements and configured model information.
 
-### Transparent Estimates
+### Savings Calculator
 
-View estimated monthly costs, annual spending, and potential savings.
+Estimate monthly and annual costs and understand possible savings from optimization strategies.
 
-## How It Works
+## 4. How It Works
 
-1. Enter your AI workload details.
-2. Calculate your current API spending.
-3. Compare optimization opportunities.
-4. Review your estimated savings.
+**Step 1 – Enter Your Workload**
 
-## Trust Message
+Provide your AI provider, model, and estimated token usage.
 
-- Free to use.
-- No login required.
-- Transparent cost estimates.
-- You control your workload information.
+**Step 2 – Analyze Your Costs**
 
-## Disclaimer
+TokenPilot calculates estimated costs using configured pricing assumptions.
 
-TokenPilot provides estimates based on user-entered usage and pricing information. Actual API costs and savings may vary.
+**Step 3 – Explore Optimization Options**
+
+Review model comparisons, routing suggestions, and possible savings.
+
+## 5. Trust and Transparency
+
+- Free to use
+- No login required for the current calculator
+- Transparent cost estimates
+- No guaranteed savings claims
+
+## 6. Final Call to Action
+
+### Start Optimizing Your AI Costs
+
+Understand your current estimated spending and explore opportunities to make your AI usage more cost-efficient.
+
+**Button:** Calculate My Savings
+
+## 7. Disclaimer
+
+All calculations are estimates based on configured pricing and user-provided workload information. Actual costs may vary depending on provider pricing, usage, and other billing conditions.

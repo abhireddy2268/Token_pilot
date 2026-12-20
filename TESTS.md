@@ -1,53 +1,94 @@
+# TokenPilot – Testing Documentation
 
-# TokenPilot – Automated Tests
+## 1. Testing Overview
 
-## Test Framework
-Vitest is used for automated testing.
+TokenPilot uses automated tests and production build checks to verify the cost optimization functionality.
 
-Run tests using:
+The project uses Vitest for unit testing.
+
+## 2. Testing Tools
+
+- **Vitest:** Automated unit testing.
+- **TypeScript:** Type checking.
+- **Vite:** Production build verification.
+- **GitHub Actions:** Continuous integration.
+
+## 3. Unit Testing
+
+The cost optimization module is tested to verify calculation behavior.
+
+The test suite contains 8 automated tests.
+
+Testing focuses on:
+- Cost calculation logic.
+- Model cost comparisons.
+- Optimization calculations.
+- Expected calculation results.
+
+## 4. Test Execution
+
+Run the following command in the project terminal:
 
 ```bash
 npm test
 ```
 
-## Current Test Coverage
+**Observed result:** 8 tests passed successfully.
 
-The project currently contains 8 automated tests.
+## 5. Production Build Testing
 
-### Cost Engine Tests
+Run:
 
-1. Checks current monthly AI cost calculation.
-2. Checks alternative model monthly cost calculation.
-3. Checks monthly savings calculation.
-4. Checks annual savings calculation.
-5. Checks savings percentage calculation.
+```bash
+npm run build
+```
 
-### Recommendation Tests
+**Observed result:** The TypeScript checks and Vite production build completed successfully.
 
-6. Checks recommendations for cheaper models marked as quality validated.
-7. Checks warnings for cheaper models whose quality is not validated.
+## 6. Continuous Integration
 
-### Edge Case Test
+The GitHub Actions workflow is located at:
 
-8. Checks that savings percentage returns zero when current model cost is zero.
+`.github/workflows/ci.yml`
 
-## Latest Test Result
+The workflow runs the following checks:
 
-- Test framework: Vitest
-- Total tests: 8
-- Passed: 8
-- Failed: 0
+1. Install project dependencies.
+2. Run automated tests.
+3. Run the production build.
 
-## Limitations
+The workflow was observed completing successfully.
 
-The current tests cover deterministic cost calculations and recommendation logic.
+## 7. Manual Testing
 
-LLM-powered workload extraction and JSON schema validation are not yet integrated. Therefore, these tests do not claim to verify a live LLM integration.
+The following application behavior was checked:
 
-## Future Testing
+- Application loads in the browser.
+- Workload information can be entered.
+- Cost estimates are displayed.
+- Optimization breakdowns are visible.
+- Saved workload information persists using browser localStorage.
+- The deployed application is accessible.
 
-- Add workload input validation tests.
-- Add structured JSON validation tests.
-- Add caching and batch optimization tests.
-- Add integration tests when LLM and backend services are connected.
-- Add end-to-end tests for the complete user workflow.
+## 8. Lighthouse Results
+
+Observed Lighthouse scores:
+
+| Category | Score |
+|---|---:|
+| Performance | 97 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+
+Scores may vary between testing sessions and devices.
+
+## 9. Testing Limitations
+
+- No live LLM API integration testing has been performed.
+- No backend lead-capture testing has been performed.
+- Cost estimates depend on configured pricing assumptions.
+- Automated tests cover the cost optimization logic, not every possible application interaction.
+
+## 10. Conclusion
+
+The automated tests, production build, CI workflow, and manual checks provide basic validation of the TokenPilot frontend application.
